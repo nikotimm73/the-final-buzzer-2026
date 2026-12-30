@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="The Final Buzzer 2026 – die Cocktailkarte für unsere Silvesterparty, mit und ohne Alkohol, inklusive Anleitungen und Einkaufsliste.">
+<title>The Final Buzzer 2026</title>
+<meta name="apple-mobile-web-app-title" content="Final Buzzer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Cpath d='M16 18h32L32 36z' fill='none' stroke='%23d9b46a' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 36v12M24 48h16' stroke='%23d9b46a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --s1:#141416; --s2:#1c1c1f; --s3:#26262a;
+  --text:#f5f0e8; --muted:#9a948b; --dim:#6b665f;
+  --gold:#d9b46a; --gold2:#f0d79c; --line:rgba(255,255,255,.08);
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"Manrope", -apple-system, system-ui, sans-serif;
+  --r:28px; --pad:20px;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 var(--pad)}
+
+/* ── Header ── */
+.top{position:relative;padding:calc(var(--safe-t) + 28px) 0 8px;overflow:hidden}
+.top::before{content:"";position:absolute;inset:-40% -20% auto;height:420px;background:radial-gradient(60% 60% at 70% 30%,rgba(217,180,106,.18),transparent 70%);pointer-events:none}
+.sparkles{position:absolute;inset:0;pointer-events:none}
+.sparkles i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold2);opacity:0;box-shadow:0 0 8px 2px rgba(240,215,156,.6);animation:tw 4s infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(48px,13vw,76px);line-height:.95;letter-spacing:-.01em;margin:14px 0 18px}
+h1 em{font-style:italic;color:var(--gold2)}
+.countdown{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);font-size:14px;color:var(--muted)}
+.countdown b{color:var(--text);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.02em}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,180,106,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(217,180,106,0)}}
+
+/* ── Segmented ── */
+.seg{display:flex;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin:26px 0 8px}
+.seg button{flex:1;height:48px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted);transition:.25s}
+.seg button[aria-pressed=true]{background:var(--text);color:#111}
+.sticky{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding-top:calc(var(--safe-t) + 4px);margin:0 calc(var(--pad)*-1);padding-left:var(--pad);padding-right:var(--pad);padding-bottom:10px}
+.sticky .seg{margin:6px 0 0}
+
+/* ── Liste ── */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:30px 2px 14px}
+.sec-h h2{font-family:var(--serif);font-weight:500;font-size:34px}
+.sec-h span{font-size:13px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.grid{display:grid;gap:18px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{position:relative;border-radius:var(--r);overflow:hidden;background:var(--s1);text-align:left;width:100%;display:block;transform:translateZ(0);transition:transform .25s}
+.card:active{transform:scale(.98)}
+.card .ph{aspect-ratio:4/4.3;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0,transparent 25%,transparent 45%,rgba(10,10,11,.92) 88%,var(--s1))}
+.card .badge{position:absolute;top:16px;left:16px;z-index:2}
+.card .go{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.12)}
+.card .body{position:relative;z-index:2;margin-top:-92px;padding:0 20px 22px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.45;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12.5px;padding:7px 12px;border-radius:999px;background:var(--s3);color:#d8d2c8;white-space:nowrap}
+.badge{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+.badge.free{color:#a9e3c4;border-color:rgba(169,227,196,.35)}
+.badge.alc{color:var(--gold2);border-color:rgba(217,180,106,.4)}
+
+.prep{display:flex;gap:16px;align-items:center;padding:18px;border-radius:22px;background:var(--s1);border:1px dashed rgba(217,180,106,.35);margin-top:18px;text-align:left;width:100%}
+.prep .ic{width:52px;height:52px;flex:none;border-radius:16px;background:rgba(217,180,106,.12);display:grid;place-items:center;color:var(--gold)}
+.prep b{display:block;font-size:16px;margin-bottom:3px}
+.prep small{color:var(--muted);font-size:13.5px;line-height:1.4;display:block}
+.foot{color:var(--dim);font-size:13px;text-align:center;padding:40px 0 calc(var(--safe-b) + 120px);line-height:1.6}
+
+/* ── Bottom-Nav ── */
+.nav{position:fixed;left:50%;bottom:calc(var(--safe-b) + 16px);transform:translateX(-50%);z-index:20;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(28,28,31,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.6);transition:transform .35s,opacity .35s}
+.nav button{display:flex;align-items:center;gap:8px;height:54px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted);position:relative}
+.nav button[aria-current=page]{background:var(--gold);color:#17130b}
+.nav .cnt{min-width:20px;height:20px;border-radius:10px;font-size:11px;display:grid;place-items:center;padding:0 6px;background:rgba(0,0,0,.25)}
+body.detail-open .nav{transform:translate(-50%,140%);opacity:0}
+
+/* ── Detail ── */
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .42s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.sheet.open{transform:none}
+.hero{position:relative;width:100%;max-width:980px;margin:0 auto}
+.hero img{width:100%;aspect-ratio:4/5;max-height:74vh;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,transparent 20%,transparent 55%,var(--bg) 99%)}
+.hbar{position:fixed;top:0;left:0;right:0;z-index:35;display:flex;justify-content:space-between;padding:calc(var(--safe-t) + 14px) 16px 0;pointer-events:none}
+.ibtn{pointer-events:auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.4);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14)}
+.dhead{position:relative;z-index:2;margin-top:-120px;text-align:center}
+.dhead .badge{display:inline-block;margin-bottom:14px}
+.dhead h2{font-family:var(--serif);font-weight:500;font-size:clamp(46px,13vw,68px);line-height:.95;margin-bottom:14px}
+.dhead p{color:var(--muted);font-size:16px;line-height:1.5;max-width:30ch;margin:0 auto}
+.stats{display:flex;justify-content:center;gap:clamp(10px,4vw,22px);margin:30px 0 8px}
+.stat{text-align:center;width:96px}
+.stat .c{width:86px;height:86px;margin:0 auto 10px;border-radius:50%;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1.15;padding:8px;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.05),transparent 70%)}
+.stat small{font-size:12.5px;color:var(--muted)}
+.box{background:var(--s1);border-radius:var(--r);padding:24px 22px;margin-top:18px}
+.box h3{font-family:var(--serif);font-weight:500;font-size:30px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:baseline}
+.box h3 small{font-family:var(--sans);font-size:13px;color:var(--dim);font-weight:500}
+.mult{display:flex;gap:6px;background:var(--s2);border-radius:999px;padding:5px;margin:16px 0 8px}
+.mult button{flex:1;height:44px;border-radius:999px;font-weight:600;color:var(--muted);font-size:15px}
+.mult button[aria-pressed=true]{background:var(--text);color:#111}
+.ing{list-style:none}
+.ing li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 2px;border-bottom:1px solid var(--line);font-size:17px}
+.ing li:last-child{border:0}
+.ing .amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ing .amt small{font-weight:500;color:var(--muted);margin-left:3px}
+.ing .nt{display:block;font-size:13px;color:var(--dim);margin-top:3px}
+.ing .lnk{color:var(--gold);border-bottom:1px solid rgba(217,180,106,.4)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;font-size:15px;margin-top:14px}
+.meta dt{color:var(--dim)}
+.steps{list-style:none;counter-reset:s;margin-top:12px}
+.steps li{counter-increment:s;display:flex;gap:16px;padding:16px;border-radius:20px;background:var(--s2);margin-bottom:10px;font-size:17px;line-height:1.45;cursor:pointer;transition:.25s;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold);border:1px solid rgba(217,180,106,.45);transition:.25s}
+.steps li.done{opacity:.45}
+.steps li.done::before{content:"✓";background:var(--gold);color:#111;border-color:var(--gold);font-family:var(--sans);font-size:16px}
+.hint{font-size:13px;color:var(--dim);margin-top:4px}
+.tip{border:1px solid rgba(217,180,106,.35);background:linear-gradient(160deg,rgba(217,180,106,.1),transparent 60%)}
+.tip .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+.tip p{font-size:16px;line-height:1.5}
+.tip + .tip{margin-top:10px}
+.fizz{border-color:rgba(130,190,255,.4);background:linear-gradient(160deg,rgba(130,190,255,.1),transparent 60%)}
+.fizz .lbl{color:#9fcbff}
+.warn{border:1px solid rgba(255,170,120,.3);background:rgba(255,140,90,.06)}
+.warn .lbl{color:#ffb48a}
+.dfoot{padding:30px 0 calc(var(--safe-b) + 40px)}
+.next{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border-radius:24px;background:var(--s1);text-align:left}
+.next img{width:72px;height:72px;border-radius:16px;object-fit:cover}
+.next small{color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.next b{display:block;font-family:var(--serif);font-size:26px;font-weight:600}
+
+/* ── Einkauf ── */
+.prog{height:6px;border-radius:3px;background:var(--s2);overflow:hidden;margin:14px 0 6px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .4s}
+.progtxt{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted)}
+.progtxt button{color:var(--gold);font-weight:600}
+.shop .grp{margin-top:26px}
+.shop .grp h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 4px 10px}
+.shop .list{background:var(--s1);border-radius:24px;overflow:hidden}
+.it{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.it:last-child{border:0}
+.box-c{flex:none;width:26px;height:26px;border-radius:9px;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;margin-top:1px;transition:.2s}
+.it.on .box-c{background:var(--gold);border-color:var(--gold)}
+.it.on .box-c::after{content:"";width:7px;height:12px;border:solid #111;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.it .t{font-size:16.5px;font-weight:500;transition:.2s}
+.it.on .t{color:var(--dim);text-decoration:line-through}
+.it small{display:block;color:var(--dim);font-size:12.5px;margin-top:4px;line-height:1.4}
+
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ───── Startseite: Karte ───── -->
+<main id="home">
+  <div class="wrap">
+    <header class="top">
+      <div class="sparkles" aria-hidden="true"></div>
+      <div class="eyebrow">The Final Buzzer 2026</div>
+      <h1>Wähle<br>deinen <em>Drink</em></h1>
+      <div class="countdown" id="cd"><span class="dot"></span><span id="cdtxt">…</span></div>
+    </header>
+
+    <div class="sticky">
+      <div class="seg" role="group" aria-label="Filter">
+        <button data-f="all" aria-pressed="true">Alle</button>
+        <button data-f="free" aria-pressed="false">Alkoholfrei</button>
+        <button data-f="alc" aria-pressed="false">Mit Alkohol</button>
+      </div>
+    </div>
+
+    <div id="list"></div>
+
+
+    <p class="foot">The Final Buzzer 2026 · Mengen pro Glas · Bitte genießt verantwortungsvoll.<br>Frohes neues Jahr!</p>
+  </div>
+</main>
+
+<!-- ───── Einkaufsliste ───── -->
+<main id="shop" class="hidden shop">
+  <div class="wrap">
+    <header class="top">
+      <div class="sparkles" aria-hidden="true"></div>
+      <div class="eyebrow">Für die Bar</div>
+      <h1>Einkaufs&shy;<em>liste</em></h1>
+    </header>
+    <div class="sticky">
+      <div class="seg" role="group" aria-label="Filter">
+        <button data-sf="all" aria-pressed="true">Alles</button>
+        <button data-sf="free" aria-pressed="false">Alkoholfrei</button>
+        <button data-sf="alc" aria-pressed="false">Mit Alkohol</button>
+      </div>
+      <div class="prog"><i id="progbar"></i></div>
+      <div class="progtxt"><span id="progtxt"></span><button id="reset">Zurücksetzen</button></div>
+    </div>
+    <button class="prep" data-go="#cordial">
+      <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v4.5L5.5 16a3 3 0 0 0 2.7 4.5h7.6a3 3 0 0 0 2.7-4.5L14 7.5V3"/><path d="M7.5 13h9"/></svg></span>
+      <span><b>Vorbereiten: Mandarinen-Cordial</b><small>Basis für Suave Muerte, Nube Suave &amp; die Virgin-Variante – am besten vor der Party kochen.</small></span>
+    </button>
+    <div id="shoplist"></div>
+    <p class="foot" id="glasses"></p>
+  </div>
+</main>
+
+<nav class="nav" aria-label="Navigation">
+  <button data-go="#" aria-current="page">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9z"/><path d="M12 13v7M8 20h8"/></svg>Drinks
+  </button>
+  <button data-go="#einkauf">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Einkauf <span class="cnt" id="navcnt"></span>
+  </button>
+</nav>
+
+<!-- ───── Detail-Sheet ───── -->
+<section class="sheet" id="sheet" aria-modal="true" role="dialog"></section>
+<div class="hbar hidden" id="hbar">
+  <button class="ibtn" id="backbtn" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+</div>
+
+<script>
+// Cocktail-Daten – Mengen pro Glas
+// q: Zahl oder [von, bis] (wird mit dem Multiplikator skaliert), null = "nach Bedarf"
+window.DRINKS = [
+  // ───────────── Alkoholfrei ─────────────
+  {
+    id: "virgin-mojito", name: "Virgin Mojito", alc: false,
+    tagline: "Minze, Limette, Soda – frisch wie ein Neujahrsmorgen.",
+    glass: "Longdrinkglas", glassNote: "Highball, ca. 35 cl", method: "Im Shaker", time: "3 min", level: "Einfach",
+    garnish: "Minzzweig, Limettenscheibe, Strohhalm",
+    ingredients: [
+      { q: 3, u: "cl", n: "Limettensaft" },
+      { q: 2, u: "cl", n: "Rohrzuckersirup" },
+      { q: [4, 6], u: "", n: "Minzblätter" },
+      { q: 12, u: "cl", n: "Soda" },
+      { q: null, u: "", n: "Crushed Ice" }
+    ],
+    steps: [
+      "Minzblätter mit Limettensaft und Rohrzuckersirup im Shaker leicht andrücken – nicht zerreiben.",
+      "Eis dazu und 10 Sekunden shaken.",
+      "Glas mit Crushed Ice füllen und alles aus dem Shaker hineingießen – die Minze darf mit.",
+      "Mit Soda auffüllen (Soda nie mitshaken) und einmal von unten nach oben durchrühren.",
+      "Mit Minzzweig, Limettenscheibe und Strohhalm servieren."
+    ],
+    tips: [{ t: "Abkürzung", d: "15 cl Schweppes Mojito statt Soda und Sirup, dazu nur 1–2 cl Limettensaft." }]
+  },
+  {
+    id: "ipanema", name: "Ipanema", alc: false,
+    tagline: "Die alkoholfreie Schwester der Caipirinha – mit Ingwer-Kick.",
+    glass: "Großer Tumbler", glassNote: "ca. 35 cl, wie beim Caipirinha", method: "Im Shaker", time: "3 min", level: "Einfach",
+    garnish: "Kurzer Strohhalm",
+    ingredients: [
+      { q: 1, u: "", n: "Bio-Limette, in Spalten" },
+      { q: 2, u: "TL", n: "Rohrzucker" },
+      { q: 15, u: "cl", n: "Ginger Ale" },
+      { q: null, u: "", n: "Crushed Ice" }
+    ],
+    steps: [
+      "Limettenspalten mit dem Rohrzucker im Shaker kräftig andrücken.",
+      "Eis dazu und 10 Sekunden shaken.",
+      "Alles samt Limetten ins Glas mit Crushed Ice gießen.",
+      "Mit Ginger Ale auffüllen (nicht mitshaken), kurz umrühren, Strohhalm rein."
+    ]
+  },
+  {
+    id: "moon-of-the-beach", name: "Moon of the Beach", alc: false,
+    tagline: "Zitrusfrisch mit Grenadine-Sonnenuntergang im Weinglas.",
+    glass: "Bauchiges Weinglas", glassNote: "ca. 40 cl", method: "Im Shaker", time: "4 min", level: "Mittel",
+    garnish: "Orangenscheibe",
+    ingredients: [
+      { q: 10, u: "cl", n: "Orangensaft" },
+      { q: 1.5, u: "cl", n: "Zitronensaft" },
+      { q: 1.5, u: "cl", n: "Limettensaft" },
+      { q: 1, u: "cl", n: "Rohrzuckersirup" },
+      { q: 4, u: "cl", n: "Soda" },
+      { q: 1.5, u: "cl", n: "Grenadine" },
+      { q: null, u: "", n: "Eiswürfel" }
+    ],
+    steps: [
+      "Orangen-, Zitronen-, Limettensaft und Sirup mit Eis kräftig shaken.",
+      "Auf frisches Eis ins Weinglas abseihen.",
+      "Soda dazugeben.",
+      "Grenadine langsam eingießen – sie sinkt nach unten und bildet den Verlauf."
+    ]
+  },
+  {
+    id: "virgin-sunrise", name: "Virgin Sunrise", alc: false,
+    tagline: "Orange, Maracuja und ein Farbverlauf wie der erste Sonnenaufgang 2027.",
+    glass: "Hohes Longdrinkglas", glassNote: "schmal, ca. 35 cl – zeigt den Verlauf am besten", method: "Im Shaker", time: "3 min", level: "Einfach",
+    garnish: "Orangenscheibe am Rand",
+    ingredients: [
+      { q: 8, u: "cl", n: "Orangensaft", note: "gekauft oder ca. 1 große Orange, frisch gepresst" },
+      { q: 7, u: "cl", n: "Maracujanektar" },
+      { q: 1, u: "cl", n: "Zitronensaft" },
+      { q: 2, u: "cl", n: "Grenadine" },
+      { q: null, u: "", n: "Eiswürfel" }
+    ],
+    steps: [
+      "Orangensaft, Maracujanektar und Zitronensaft mit Eis 10 Sekunden shaken.",
+      "Auf frische Eiswürfel ins hohe Glas abseihen.",
+      "Grenadine langsam am Glasrand eingießen.",
+      "Nicht mehr umrühren – der Verlauf ist der Star."
+    ]
+  },
+  {
+    id: "virgin-pina-colada", name: "Virgin Piña Colada", alc: false,
+    tagline: "Cremig, tropisch, ein bisschen Urlaub mitten im Winter.",
+    glass: "Hurricane-Glas", glassNote: "ca. 40 cl, sonst großes Weinglas", method: "Im Shaker", time: "3 min", level: "Einfach",
+    garnish: "Ananasstück, Strohhalm",
+    ingredients: [
+      { q: 15, u: "cl", n: "Ananassaft" },
+      { q: 4, u: "cl", n: "Cream of Coconut" },
+      { q: 1, u: "cl", n: "Limettensaft" },
+      { q: null, u: "", n: "Crushed Ice" }
+    ],
+    steps: [
+      "Ananassaft, Cream of Coconut und Limettensaft mit Eis 20–30 Sekunden kräftig shaken.",
+      "Auf Crushed Ice ins Glas abseihen, mit Ananasstück und Strohhalm servieren."
+    ],
+    tips: [{ t: "Ohne Cream of Coconut", d: "2 cl Kokossirup und 4 cl Sahne verwenden." }]
+  },
+  {
+    id: "virgin-suave-muerte", name: "Virgin Suave Muerte", alc: false,
+    tagline: "Mandarine trifft Tonic – mit Schokoladenrand.",
+    glass: "Tumbler", glassNote: "ca. 30 cl", method: "Im Shaker", time: "5 min", level: "Mittel",
+    garnish: "Schokorand, Mandarinenzeste",
+    needsCordial: true,
+    ingredients: [
+      { q: 4, u: "cl", n: "Mandarinen-Cordial", link: "cordial" },
+      { q: 2, u: "cl", n: "Limettensaft" },
+      { q: 8, u: "cl", n: "Tonic Water" },
+      { q: null, u: "", n: "Schokoraspel, gehackt" },
+      { q: null, u: "", n: "Eiswürfel" }
+    ],
+    steps: [
+      "Glasrand mit etwas Cordial bestreichen und in die gehackten Schokoraspel drücken.",
+      "Cordial und Limettensaft auf Eis shaken.",
+      "Auf frisches Eis ins Glas abseihen.",
+      "Mit Tonic auffüllen, Mandarinenzeste drauf."
+    ],
+    tips: [{ t: "Schnell-Variante", d: "Statt Cordial: 4 cl Mandarinensaft und 1 cl Rohrzuckersirup." }]
+  },
+  {
+    id: "sober-sour", name: "Sober Sour", alc: false,
+    tagline: "Seidiger Schaum, Zitrone, Eistee – ein Sour ganz ohne Promille.",
+    glass: "Cocktailschale", glassNote: "oder Tumbler auf Eis (ca. 30 cl)", method: "Im Shaker", time: "4 min", level: "Mittel",
+    garnish: "Zitronenzeste",
+    egg: true,
+    ingredients: [
+      { q: 8, u: "cl", n: "Eistee Zitrone", note: "ohne Kohlensäure" },
+      { q: 2, u: "cl", n: "Zitronensaft" },
+      { q: 1, u: "cl", n: "Rohrzuckersirup" },
+      { q: 3, u: "cl", n: "Eiweiß", note: "ca. 1 Ei pro Glas" },
+      { q: null, u: "", n: "Eiswürfel" }
+    ],
+    steps: [
+      "Alle Zutaten ohne Eis 15 Sekunden shaken (Dry Shake) – das macht den Schaum.",
+      "Eis dazu und noch einmal 15 Sekunden shaken.",
+      "In die Schale abseihen (oder auf Eis im Tumbler), Zitronenzeste drauf."
+    ]
+  },
+
+  // ───────────── Mit Alkohol ─────────────
+  {
+    id: "suave-muerte", name: "Suave Muerte", alc: true,
+    tagline: "Tequila, Mandarine und weißer Kakao – samtig und gefährlich gut.",
+    glass: "Sektschale", glassNote: "ab 18 cl, vorgekühlt, ohne Eis", method: "Im Shaker", time: "4 min", level: "Mittel",
+    garnish: "Rand aus Schokostreuseln",
+    needsCordial: true,
+    ingredients: [
+      { q: 2, u: "cl", n: "Tequila Gold" },
+      { q: 6, u: "cl", n: "Mandarinen-Cordial", link: "cordial" },
+      { q: 2, u: "cl", n: "Limettensaft" },
+      { q: 2, u: "cl", n: "Weißer Kakaolikör" }
+    ],
+    steps: [
+      "Sektschale vorkühlen. Den Glasrand mit etwas Cordial befeuchten und in Schokostreusel drücken.",
+      "Alle Zutaten 15 Sekunden auf Eis shaken.",
+      "In die Schale abseihen – ohne Eis servieren."
+    ]
+  },
+  {
+    id: "nube-suave", name: "Nube Suave", alc: true,
+    tagline: "Die „sanfte Wolke“: Suave Muerte mit Schaumkrone.",
+    glass: "Sektschale", glassNote: "ab 18 cl, vorgekühlt, ohne Eis", method: "Im Shaker", time: "5 min", level: "Mittel",
+    garnish: "Schokostreusel auf dem Schaum",
+    needsCordial: true, egg: true,
+    ingredients: [
+      { q: 2, u: "cl", n: "Tequila Gold" },
+      { q: 5, u: "cl", n: "Mandarinen-Cordial", link: "cordial" },
+      { q: 2, u: "cl", n: "Limettensaft" },
+      { q: 1.5, u: "cl", n: "Weißer Kakaolikör" },
+      { q: 2, u: "cl", n: "Eiweiß" }
+    ],
+    steps: [
+      "Alle Zutaten ohne Eis 15 Sekunden shaken (Dry Shake).",
+      "Eis dazu und noch einmal 15 Sekunden shaken.",
+      "In die vorgekühlte Schale abseihen.",
+      "Schokostreusel auf den Schaum streuen."
+    ]
+  },
+  {
+    id: "espresso-martini", name: "Espresso Martini", alc: true,
+    tagline: "Der Muntermacher für die zweite Hälfte der Nacht.",
+    glass: "Martiniglas", glassNote: "vorgekühlt", method: "Im Shaker", time: "4 min", level: "Mittel",
+    garnish: "3 Espressobohnen",
+    ingredients: [
+      { q: 2, u: "cl", n: "Gin" },
+      { q: 4, u: "cl", n: "Kahlúa" },
+      { q: 3, u: "cl", n: "Espresso", note: "frisch gebrüht" },
+      { q: null, u: "", n: "Viel Eis" }
+    ],
+    steps: [
+      "Martiniglas vorkühlen (Eiswasser oder Gefrierfach).",
+      "Gin, Kahlúa und frischen Espresso auf viel Eis 15–20 Sekunden kräftig shaken.",
+      "Sofort abseihen – so bleibt die Crema stehen.",
+      "Drei Espressobohnen auf den Schaum legen."
+    ]
+  },
+  {
+    id: "whiskey-sour", name: "Whiskey Sour", alc: true,
+    tagline: "Bourbon, Zitrone, Schaum – der Klassiker, perfekt balanciert.",
+    glass: "Tumbler", glassNote: "ca. 30 cl, auf Eis", method: "Im Shaker", time: "4 min", level: "Mittel",
+    garnish: "Cocktailkirschen",
+    egg: true,
+    ingredients: [
+      { q: 5, u: "cl", n: "Bourbon" },
+      { q: 3, u: "cl", n: "Zitronensaft" },
+      { q: 2, u: "cl", n: "Zuckersirup" },
+      { q: 3, u: "cl", n: "Eiweiß", note: "ca. 1 Ei pro Glas" },
+      { q: null, u: "", n: "Eiswürfel" }
+    ],
+    steps: [
+      "Alle Zutaten ohne Eis 15 Sekunden shaken (Dry Shake).",
+      "Eis dazu und noch einmal 15 Sekunden shaken.",
+      "Auf frisches Eis in den Tumbler abseihen.",
+      "Mit Cocktailkirschen garnieren."
+    ],
+    tips: [{ t: "Als New York Sour", d: "Zum Schluss 2 cl trockenen Rotwein langsam über einen Löffelrücken auf den Drink gießen – ergibt eine rote Schicht." }]
+  },
+  {
+    id: "mission-margarita", name: "Mission Margarita", alc: true,
+    tagline: "Tequila, Cointreau, Limette – mit Salzrand und einem Schuss Soda.",
+    glass: "Tumbler", glassNote: "ca. 35 cl, auf Eis", method: "Im Shaker", time: "4 min", level: "Einfach",
+    garnish: "Salzrand, Limettenspalte",
+    ingredients: [
+      { q: 4, u: "cl", n: "Tequila Gold" },
+      { q: 3, u: "cl", n: "Cointreau" },
+      { q: 4, u: "cl", n: "Limettensaft" },
+      { q: 2, u: "cl", n: "Zuckersirup" },
+      { q: 4, u: "cl", n: "Soda" },
+      { q: null, u: "", n: "Grobes Salz, Eiswürfel" }
+    ],
+    steps: [
+      "Glasrand mit Limette befeuchten und in grobes Salz drücken.",
+      "Alles außer dem Soda auf Eis shaken.",
+      "Auf frisches Eis abseihen.",
+      "Mit Soda auffüllen, kurz umrühren, Limettenspalte an den Rand."
+    ],
+    tips: [{ t: "Mit Mango & Chili", d: "4 cl Mangonektar und 1–2 Scheiben Chili mitshaken. Cointreau auf 2 cl und Sirup auf 1 cl senken." }]
+  }
+];
+
+window.BASICS = {
+  cordial: {
+    title: "Mandarinen-Cordial",
+    yield: "ca. 4 Drinks mit Alkohol bzw. 6 alkoholfreie",
+    usedBy: ["suave-muerte", "nube-suave", "virgin-suave-muerte"],
+    ingredients: ["200 ml Mandarinensaft", "100 g Zucker", "Schale von 2 Bio-Mandarinen", "2 cl Limettensaft"],
+    steps: [
+      "Mandarinensaft, Zucker und Schale erwärmen, bis der Zucker gelöst ist – nicht kochen.",
+      "20 Minuten ziehen lassen.",
+      "Absieben und 2 cl Limettensaft einrühren.",
+      "Kalt stellen. Hält sich im Kühlschrank einige Tage."
+    ],
+    tip: "Am besten schon vor der Party vorbereiten."
+  }
+};
+
+// Einkaufsliste – jeder Eintrag kennt die Drinks, die ihn brauchen
+window.SHOPPING = [
+  { cat: "Spirituosen", items: [
+    { n: "Tequila Gold (100 % Agave)", d: ["suave-muerte", "nube-suave", "mission-margarita"] },
+    { n: "Gin", d: ["espresso-martini"] },
+    { n: "Bourbon", d: ["whiskey-sour"] }
+  ]},
+  { cat: "Liköre", items: [
+    { n: "Kahlúa", d: ["espresso-martini"] },
+    { n: "Weißer Kakaolikör", d: ["suave-muerte", "nube-suave"] },
+    { n: "Cointreau", d: ["mission-margarita"] }
+  ]},
+  { cat: "Obst & Frisches", items: [
+    { n: "Bio-Limetten", d: ["virgin-mojito", "ipanema", "moon-of-the-beach", "virgin-pina-colada", "virgin-suave-muerte", "suave-muerte", "nube-suave", "mission-margarita"] },
+    { n: "Zitronen", d: ["moon-of-the-beach", "virgin-sunrise", "sober-sour", "whiskey-sour"] },
+    { n: "Bio-Mandarinen (+ Saft)", d: ["virgin-suave-muerte", "suave-muerte", "nube-suave"] },
+    { n: "Orangen", d: ["moon-of-the-beach", "virgin-sunrise"] },
+    { n: "Frische Minze", d: ["virgin-mojito"] },
+    { n: "Ananas (Stücke zum Garnieren)", d: ["virgin-pina-colada"] },
+    { n: "Eier (oder pasteurisiertes Eiweiß / Aquafaba)", d: ["sober-sour", "nube-suave", "whiskey-sour"] }
+  ]},
+  { cat: "Säfte & Filler", items: [
+    { n: "Orangensaft", d: ["moon-of-the-beach", "virgin-sunrise"] },
+    { n: "Maracujanektar", d: ["virgin-sunrise"] },
+    { n: "Ananassaft", d: ["virgin-pina-colada"] },
+    { n: "Eistee Zitrone (still)", d: ["sober-sour"] },
+    { n: "Soda / Sprudelwasser", d: ["virgin-mojito", "moon-of-the-beach", "mission-margarita"] },
+    { n: "Ginger Ale", d: ["ipanema"] },
+    { n: "Tonic Water", d: ["virgin-suave-muerte"] }
+  ]},
+  { cat: "Sirups & Süßes", items: [
+    { n: "Rohrzuckersirup / Zuckersirup", d: ["virgin-mojito", "moon-of-the-beach", "sober-sour", "whiskey-sour", "mission-margarita"] },
+    { n: "Rohrzucker / Zucker", d: ["ipanema", "virgin-suave-muerte", "suave-muerte", "nube-suave"] },
+    { n: "Grenadine", d: ["moon-of-the-beach", "virgin-sunrise"] },
+    { n: "Cream of Coconut", d: ["virgin-pina-colada"] },
+    { n: "Schokostreusel / Schokoraspel", d: ["virgin-suave-muerte", "suave-muerte", "nube-suave"] }
+  ]},
+  { cat: "Sonstiges", items: [
+    { n: "Espresso + ganze Bohnen", d: ["espresso-martini"] },
+    { n: "Cocktailkirschen", d: ["whiskey-sour"] },
+    { n: "Grobes Salz", d: ["mission-margarita"] },
+    { n: "Eiswürfel – viel!", d: ["*"] },
+    { n: "Crushed Ice", d: ["virgin-mojito", "ipanema", "virgin-pina-colada"] },
+    { n: "Strohhalme", d: ["virgin-mojito", "ipanema", "virgin-pina-colada"] }
+  ]},
+  { cat: "Bar-Zubehör", items: [
+    { n: "Cocktail-Shaker (am besten 2–3)", d: ["*"] },
+    { n: "Barsieb / feines Sieb zum Abseihen", d: ["*"] },
+    { n: "Stößel zum Andrücken (Muddler)", d: ["virgin-mojito", "ipanema"] },
+    { n: "Messbecher (Jigger, 2/4 cl)", d: ["*"] }
+  ]},
+  { cat: "Für die Varianten", optional: true, items: [
+    { n: "Trockener Rotwein (New York Sour)", d: ["whiskey-sour"] },
+    { n: "Mangonektar + Chili (Mango-Margarita)", d: ["mission-margarita"] },
+    { n: "Schweppes Mojito (Abkürzung)", d: ["virgin-mojito"] },
+    { n: "Kokossirup + Sahne (statt Cream of Coconut)", d: ["virgin-pina-colada"] }
+  ]}
+];
+
+window.GLASSES = "Mit Longdrinkgläsern, Tumblern, großen Weingläsern, Sektschalen und Martinigläsern kommt ihr durch die ganze Karte.";
+
+</script>
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const D = window.DRINKS, byId = Object.fromEntries(D.map(d => [d.id, d]));
+  const img = id => `img/${id}.webp`;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+
+  /* Funkeln im Header */
+  $$(".sparkles").forEach(el => {
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement("i");
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 100 + "%";
+      s.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+      s.style.animationDuration = (3 + Math.random() * 3).toFixed(2) + "s";
+      el.appendChild(s);
+    }
+  });
+
+  /* Countdown bis Mitternacht */
+  const target = new Date(2027, 0, 1, 0, 0, 0);
+  const pad = n => String(n).padStart(2, "0");
+  function tick() {
+    const ms = target - new Date();
+    const el = $("#cdtxt");
+    if (ms <= 0) { el.innerHTML = "<b>Frohes neues Jahr 2027!</b>"; return; }
+    const h = Math.floor(ms / 36e5), m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+    const d = Math.floor(h / 24);
+    el.innerHTML = d >= 2
+      ? `Noch <b>${d} Tage</b> bis 2027`
+      : `Noch <b>${d ? "1 Tag · " : ""}${pad(h % 24)}:${pad(m)}:${pad(s)}</b> bis 2027`;
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* Mengen formatieren */
+  const fmt = n => (Math.round(n * 100) / 100).toLocaleString("de-DE");
+  function amount(i, k) {
+    if (i.q == null) return `<span class="amt"><small>nach Bedarf</small></span>`;
+    const v = Array.isArray(i.q) ? `${fmt(i.q[0] * k)}–${fmt(i.q[1] * k)}` : fmt(i.q * k);
+    return `<span class="amt">${v}${i.u ? `<small>${i.u}</small>` : ""}</span>`;
+  }
+  const chipsOf = d => d.ingredients.filter(i => i.q != null).slice(0, 4).map(i => i.n.split(",")[0]);
+
+  /* ── Liste ── */
+  let filter = store.get("filter", "all");
+  function card(d) {
+    return `<button class="card" data-go="#d/${d.id}">
+      <div class="ph"><img src="${img(d.id)}" alt="${esc(d.name)}" loading="lazy" width="880" height="1100"></div>
+      <span class="badge ${d.alc ? "alc" : "free"}">${d.alc ? "Mit Alkohol" : "Alkoholfrei"}</span>
+      <span class="go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+      <div class="body">
+        <h3>${esc(d.name)}</h3>
+        <p>${esc(d.tagline)}</p>
+        <div class="chips">${chipsOf(d).map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>
+      </div>
+    </button>`;
+  }
+  function renderList() {
+    $$("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
+    const groups = [
+      { key: "free", title: "Alkoholfrei", items: D.filter(d => !d.alc) },
+      { key: "alc", title: "Mit Alkohol", items: D.filter(d => d.alc) }
+    ].filter(g => filter === "all" || filter === g.key);
+    $("#list").innerHTML = groups.map(g => `
+      <div class="sec-h"><h2>${g.title}</h2><span>${g.items.length} Drinks</span></div>
+      <div class="grid">${g.items.map(card).join("")}</div>`).join("");
+  }
+  $$("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; store.set("filter", filter); renderList(); });
+
+  /* Kohlensäure-Hinweis */
+  const fizzOf = d => d.ingredients.filter(i => /soda|ginger ale|tonic/i.test(i.n)).map(i => i.n);
+  const fizzBox = d => {
+    const f = fizzOf(d);
+    return f.length ? `<div class="box tip fizz"><div class="lbl">Wichtig: ${esc(f.join(", "))} nicht in den Shaker</div><p>Kohlensäurehaltiges nie mitshaken – der Shaker kann aufplatzen und der Drink wird schal. Erst shaken, abseihen, dann mit ${esc(f.join(", "))} im Glas auffüllen.</p></div>` : "";
+  };
+
+  /* ── Detail ── */
+  const sheet = $("#sheet");
+  let mult = 1, curId = null;
+  function list(d) { return filter === "all" ? D : D.filter(x => (filter === "alc") === x.alc); }
+  function renderDetail(d) {
+    const pool = list(d).includes(d) ? list(d) : D;
+    const nx = pool[(pool.indexOf(d) + 1) % pool.length];
+    const ingHtml = () => d.ingredients.map(i => `<li><span>${i.link ? `<a class="lnk" href="#${i.link}">${esc(i.n)}</a>` : esc(i.n)}${i.note ? `<span class="nt">${esc(i.note)}</span>` : ""}</span>${amount(i, mult)}</li>`).join("");
+    sheet.innerHTML = `
+      <div class="hero"><img src="${img(d.id)}" alt="${esc(d.name)}" width="880" height="1100"></div>
+      <div class="wrap">
+        <div class="dhead">
+          <span class="badge ${d.alc ? "alc" : "free"}">${d.alc ? "Mit Alkohol" : "Alkoholfrei"}</span>
+          <h2>${esc(d.name)}</h2>
+          <p>${esc(d.tagline)}</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="c">${esc(d.level)}</div><small>Schwierigkeit</small></div>
+          <div class="stat"><div class="c">${esc(d.method)}</div><small>Womit?</small></div>
+          <div class="stat"><div class="c">${esc(d.time)}</div><small>Dauer</small></div>
+        </div>
+
+        <div class="box">
+          <h3>Zutaten <small id="glcount">für 1 Glas</small></h3>
+          <div class="mult" role="group" aria-label="Anzahl Gläser">
+            ${[1, 2, 3, 4, 6].map(n => `<button data-m="${n}" aria-pressed="${n === mult}">${n}×</button>`).join("")}
+          </div>
+          <ul class="ing" id="ing">${ingHtml()}</ul>
+        </div>
+
+        <div class="box">
+          <h3>Glas &amp; Deko</h3>
+          <dl class="meta">
+            <dt>Glas</dt><dd>${esc(d.glass)} <span style="color:var(--dim)">· ${esc(d.glassNote)}</span></dd>
+            <dt>Deko</dt><dd>${esc(d.garnish)}</dd>
+          </dl>
+        </div>
+
+        <div class="box">
+          <h3>So geht's <small>${d.steps.length} Schritte</small></h3>
+          <p class="hint">Tippe einen Schritt an, wenn er erledigt ist.</p>
+          <ol class="steps">${d.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
+        </div>
+        ${fizzBox(d)}
+
+        ${d.needsCordial ? `<a class="box tip" href="#cordial" style="display:block"><div class="lbl">Basis vorbereiten</div><p>Dieser Drink braucht <b>Mandarinen-Cordial</b>. Zum Rezept →</p></a>` : ""}
+        ${(d.tips || []).map(t => `<div class="box tip"><div class="lbl">${esc(t.t)}</div><p>${esc(t.d)}</p></div>`).join("")}
+        ${d.egg ? `<div class="box tip warn"><div class="lbl">Achtung, rohes Ei</div><p>Am besten pasteurisiertes Eiweiß nehmen. Für Schwangere, kleine Kinder, Ältere und Immungeschwächte nur pasteurisiertes Eiweiß oder 3 cl Aquafaba.</p></div>` : ""}
+
+        <div class="dfoot">
+          <button class="next" data-go="#d/${nx.id}">
+            <img src="${img(nx.id)}" alt="">
+            <span><small>Nächster Drink</small><b>${esc(nx.name)}</b></span>
+          </button>
+        </div>
+      </div>`;
+    $$("[data-m]", sheet).forEach(b => b.onclick = () => {
+      mult = +b.dataset.m;
+      $$("[data-m]", sheet).forEach(x => x.setAttribute("aria-pressed", x === b));
+      $("#ing", sheet).innerHTML = ingHtml();
+      $("#glcount", sheet).textContent = mult === 1 ? "für 1 Glas" : `für ${mult} Gläser`;
+    });
+    $$(".steps li", sheet).forEach(li => li.onclick = () => li.classList.toggle("done"));
+  }
+  function renderCordial() {
+    const c = window.BASICS.cordial;
+    sheet.innerHTML = `
+      <div class="hero"><img src="${img("suave-muerte")}" alt="" width="880" height="1100"></div>
+      <div class="wrap">
+        <div class="dhead">
+          <span class="badge alc">Vorbereitung</span>
+          <h2>${esc(c.title)}</h2>
+          <p>Ergibt ${esc(c.yield)}. ${esc(c.tip)}</p>
+        </div>
+        <div class="box"><h3>Zutaten</h3><ul class="ing">${c.ingredients.map(i => `<li><span>${esc(i)}</span></li>`).join("")}</ul></div>
+        <div class="box"><h3>So geht's</h3><p class="hint">Tippe einen Schritt an, wenn er erledigt ist.</p><ol class="steps">${c.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
+        <div class="box"><h3>Gebraucht für</h3></div>
+        <div class="dfoot" style="display:grid;gap:10px;padding-top:10px">
+          ${c.usedBy.map(id => `<button class="next" data-go="#d/${id}"><img src="${img(id)}" alt=""><span><small>${byId[id].alc ? "Mit Alkohol" : "Alkoholfrei"}</small><b>${esc(byId[id].name)}</b></span></button>`).join("")}
+        </div>
+      </div>`;
+    $$(".steps li", sheet).forEach(li => li.onclick = () => li.classList.toggle("done"));
+  }
+
+  /* ── Einkaufsliste ── */
+  let sf = "all";
+  let checked = new Set(store.get("checked", []));
+  function relevant(item) {
+    if (sf === "all" || item.d.includes("*")) return true;
+    return item.d.some(id => byId[id] && byId[id].alc === (sf === "alc"));
+  }
+  function renderShop() {
+    $$("[data-sf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sf === sf));
+    let total = 0, done = 0;
+    $("#shoplist").innerHTML = window.SHOPPING.map(g => {
+      const items = g.items.filter(relevant);
+      if (!items.length) return "";
+      return `<div class="grp"><h3>${esc(g.cat)}</h3><div class="list">${items.map(it => {
+        const on = checked.has(it.n);
+        if (!g.optional) { total++; if (on) done++; }
+        const who = it.d[0] === "*" ? "für alle Drinks" : "für " + it.d.filter(id => sf === "all" || byId[id].alc === (sf === "alc")).map(id => byId[id].name).join(", ");
+        return `<button class="it ${on ? "on" : ""}" data-n="${esc(it.n)}"><span class="box-c"></span><span><span class="t">${esc(it.n)}</span><small>${esc(who)}</small></span></button>`;
+      }).join("")}</div></div>`;
+    }).join("");
+    $("#progbar").style.width = total ? (done / total * 100) + "%" : 0;
+    $("#progtxt").textContent = `${done} von ${total} besorgt`;
+    $("#navcnt").textContent = total - done || "✓";
+    $$(".it").forEach(b => b.onclick = () => {
+      const n = b.dataset.n;
+      checked.has(n) ? checked.delete(n) : checked.add(n);
+      store.set("checked", [...checked]);
+      renderShop();
+    });
+  }
+  $$("[data-sf]").forEach(b => b.onclick = () => { sf = b.dataset.sf; renderShop(); });
+  $("#reset").onclick = () => { if (confirm("Alle Haken entfernen?")) { checked.clear(); store.set("checked", []); renderShop(); } };
+  $("#glasses").textContent = window.GLASSES;
+
+  /* ── Router ── */
+  // Ein zentraler Klick-Handler – funktioniert auch für neu gezeichnete Karten
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-go]");
+    if (!el) return;
+    e.preventDefault();
+    location.hash = el.dataset.go;
+  });
+  let lastMain = "#", sheetKey = null;
+  function route() {
+    const h = location.hash || "#";
+    const m = h.match(/^#d\/(.+)$/);
+    const isSheet = !!m || h === "#cordial";
+    if (isSheet) {
+      if (m && byId[m[1]]) {
+        if (sheetKey !== h) { if (curId !== m[1]) mult = 1; curId = m[1]; renderDetail(byId[m[1]]); sheet.scrollTop = 0; }
+      }
+      else if (h === "#cordial") { if (sheetKey !== h) { renderCordial(); sheet.scrollTop = 0; } }
+      else { location.hash = "#"; return; }
+      sheetKey = h;
+      requestAnimationFrame(() => sheet.classList.add("open"));
+      document.body.classList.add("detail-open");
+      $("#hbar").classList.remove("hidden");
+      document.documentElement.style.overflow = "hidden";
+      return;
+    }
+    sheetKey = null;
+    sheet.classList.remove("open");
+    document.body.classList.remove("detail-open");
+    $("#hbar").classList.add("hidden");
+    document.documentElement.style.overflow = "";
+    const shop = h === "#einkauf";
+    if ((shop ? "#einkauf" : "#") !== lastMain) window.scrollTo(0, 0);
+    lastMain = shop ? "#einkauf" : "#";
+    $("#home").classList.toggle("hidden", shop);
+    $("#shop").classList.toggle("hidden", !shop);
+    $$(".nav button").forEach(b => b.toggleAttribute("aria-current", (b.dataset.go === "#einkauf") === shop));
+    $$(".nav button").forEach(b => b.hasAttribute("aria-current") && b.setAttribute("aria-current", "page"));
+  }
+  // Zurück-Button im Sheet: echte History nutzen, wenn möglich
+  $("#backbtn").onclick = () => { location.hash = lastMain; };
+  window.addEventListener("hashchange", route);
+
+  renderList(); renderShop(); route();
+})();
+</script>
+</body>
+</html>
