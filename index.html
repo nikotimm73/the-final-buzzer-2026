@@ -361,7 +361,7 @@ window.DRINKS = [
       { q: 8, u: "cl", n: "Eistee Pfirsich" },
       { q: 2, u: "cl", n: "Zitronensaft" },
       { q: 1, u: "cl", n: "Rohrzuckersirup" },
-      { q: 3, u: "cl", n: "Eiweiß", note: "ca. 1 Ei pro Glas" },
+      { q: 1, u: "", n: "Eiweiß" },
       { q: null, u: "", n: "Eiswürfel" }
     ],
     steps: [
@@ -401,7 +401,7 @@ window.DRINKS = [
       { q: 5, u: "cl", n: "Mandarinen-Cordial", link: "cordial" },
       { q: 2, u: "cl", n: "Limettensaft (Lime Juice)" },
       { q: 1.5, u: "cl", n: "Weißer Kakaolikör" },
-      { q: 2, u: "cl", n: "Eiweiß" }
+      { q: 0.5, u: "", n: "Eiweiß" }
     ],
     steps: [
       "Alle Zutaten ohne Eis 15 Sekunden shaken (Dry Shake).",
@@ -438,7 +438,7 @@ window.DRINKS = [
       { q: 4, u: "cl", n: "Bourbon Whiskey" },
       { q: 3, u: "cl", n: "Zitronen, frisch gepresst", note: "ca. 1 Zitrone pro Glas" },
       { q: 2, u: "cl", n: "Zuckersirup" },
-      { q: 3, u: "cl", n: "Eiweiß", note: "ca. 1 Ei pro Glas" },
+      { q: 1, u: "", n: "Eiweiß" },
       { q: null, u: "", n: "Eiswürfel" }
     ],
     steps: [
@@ -594,9 +594,12 @@ window.GLASSES = "Mit Longdrinkgläsern, Tumblern, großen Weingläsern, Sektsch
 
   /* Mengen formatieren */
   const fmt = n => (Math.round(n * 100) / 100).toLocaleString("de-DE");
+  // Stückzahlen (ohne Einheit) mit ½ statt 0,5
+  const fmtCount = n => { const w = Math.floor(n), h = Math.abs(n - w - 0.5) < 0.01; return h ? (w ? w + "½" : "½") : fmt(n); };
   function amount(i, k) {
     if (i.q == null) return `<span class="amt"><small>nach Bedarf</small></span>`;
-    const v = Array.isArray(i.q) ? `${fmt(i.q[0] * k)}–${fmt(i.q[1] * k)}` : fmt(i.q * k);
+    const f = i.u ? fmt : fmtCount;
+    const v = Array.isArray(i.q) ? `${f(i.q[0] * k)}–${f(i.q[1] * k)}` : f(i.q * k);
     return `<span class="amt">${v}${i.u ? `<small>${i.u}</small>` : ""}</span>`;
   }
   const chipsOf = d => d.ingredients.filter(i => i.q != null).slice(0, 4).map(i => i.n.split(",")[0]);
