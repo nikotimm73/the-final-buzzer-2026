@@ -298,14 +298,14 @@ window.DRINKS = [
     glass: "Hohes Longdrinkglas", glassNote: "schmal, ca. 35 cl – zeigt den Verlauf am besten", method: "Im Shaker", time: "3 min", level: "Einfach",
     garnish: "Orangenscheibe am Rand",
     ingredients: [
-      { q: 8, u: "cl", n: "Orangensaft", note: "gekauft oder ca. 1 große Orange, frisch gepresst" },
-      { q: 7, u: "cl", n: "Maracujanektar" },
+      { q: 8, u: "cl", n: "Orangensaft" },
+      { q: 7, u: "cl", n: "Maracuja-Nektar" },
       { q: 1, u: "cl", n: "Zitronensaft" },
       { q: 2, u: "cl", n: "Grenadine" },
       { q: null, u: "", n: "Eiswürfel" }
     ],
     steps: [
-      "Orangensaft, Maracujanektar und Zitronensaft mit Eis 10 Sekunden shaken.",
+      "Orangensaft, Maracuja-Nektar und Zitronensaft mit Eis 10 Sekunden shaken.",
       "Auf frische Eiswürfel ins hohe Glas abseihen.",
       "Grenadine langsam am Glasrand eingießen.",
       "Nicht mehr umrühren – der Verlauf ist der Star."
@@ -317,16 +317,17 @@ window.DRINKS = [
     glass: "Hurricane-Glas", glassNote: "ca. 40 cl, sonst großes Weinglas", method: "Im Shaker", time: "3 min", level: "Einfach",
     garnish: "Ananasstück, Strohhalm",
     ingredients: [
-      { q: 15, u: "cl", n: "Ananassaft" },
-      { q: 4, u: "cl", n: "Cream of Coconut" },
+      { q: 15, u: "cl", n: "Ananas-Kokos-Saft" },
+      { q: 3, u: "cl", n: "Kokosmilch", note: "Dose vor dem Öffnen gut schütteln" },
+      { q: 2, u: "cl", n: "Schlagsahne" },
       { q: 1, u: "cl", n: "Limettensaft (Lime Juice)" },
       { q: null, u: "", n: "Crushed Ice" }
     ],
     steps: [
-      "Ananassaft, Cream of Coconut und Limettensaft mit Eis 20–30 Sekunden kräftig shaken.",
+      "Ananas-Kokos-Saft, Kokosmilch, Schlagsahne und Limettensaft mit Eis 20–30 Sekunden kräftig shaken.",
       "Auf Crushed Ice ins Glas abseihen, mit Ananasstück und Strohhalm servieren."
     ],
-    tips: [{ t: "Ohne Cream of Coconut", d: "2 cl Kokossirup und 4 cl Sahne verwenden." }]
+    tips: [{ t: "Lieber süßer?", d: "1 cl Rohrzuckersirup mitshaken." }]
   },
   {
     id: "virgin-suave-muerte", name: "Virgin Suave Muerte", alc: false,
@@ -351,12 +352,13 @@ window.DRINKS = [
   },
   {
     id: "sober-sour", name: "Sober Sour", alc: false,
-    tagline: "Seidiger Schaum, Zitrone, Eistee – ein Sour ganz ohne Promille.",
+    tagline: "Pfirsich-Eistee, Zitrone, seidiger Schaum – ein Sour ganz ohne Promille.",
     glass: "Cocktailschale", glassNote: "oder Tumbler auf Eis (ca. 30 cl)", method: "Im Shaker", time: "4 min", level: "Mittel",
     garnish: "Zitronenzeste",
     egg: true,
+    tips: [{ t: "Rote Variante", d: "Eistee Wildkirsche statt Pfirsich nehmen." }],
     ingredients: [
-      { q: 8, u: "cl", n: "Eistee Zitrone", note: "ohne Kohlensäure" },
+      { q: 8, u: "cl", n: "Eistee Pfirsich" },
       { q: 2, u: "cl", n: "Zitronensaft" },
       { q: 1, u: "cl", n: "Rohrzuckersirup" },
       { q: 3, u: "cl", n: "Eiweiß", note: "ca. 1 Ei pro Glas" },
@@ -466,7 +468,7 @@ window.DRINKS = [
       "Auf frisches Eis abseihen.",
       "Mit Soda auffüllen, kurz umrühren, Limettenspalte an den Rand."
     ],
-    tips: [{ t: "Mit Mango & Chili", d: "4 cl Mangonektar und 1–2 Scheiben Chili mitshaken. Cointreau auf 2 cl und Sirup auf 1 cl senken." }]
+    tips: [{ t: "Mit Mango & Chili", d: "4 cl Mango-Maracuja-Nektar und 1–2 Scheiben Chili mitshaken. Cointreau auf 2 cl und Sirup auf 1 cl senken." }]
   }
 ];
 
@@ -500,18 +502,20 @@ window.SHOPPING = [
   ]},
   { cat: "Obst & Frisches", items: [
     { n: "Bio-Limetten", d: ["virgin-mojito", "ipanema", "moon-of-the-beach", "virgin-pina-colada", "virgin-suave-muerte", "suave-muerte", "nube-suave", "mission-margarita"] },
-    { n: "Zitronen", d: ["moon-of-the-beach", "virgin-sunrise", "sober-sour", "whiskey-sour"] },
+    { n: "Bio-Zitronensaft", d: ["moon-of-the-beach", "virgin-sunrise", "sober-sour", "whiskey-sour"] },
     { n: "Bio-Mandarinen (+ Saft)", d: ["virgin-suave-muerte", "suave-muerte", "nube-suave"] },
-    { n: "Orangen", d: ["moon-of-the-beach", "virgin-sunrise"] },
+    { n: "Orangen (Scheiben für den Glasrand)", d: ["moon-of-the-beach", "virgin-sunrise"] },
     { n: "Frische Minze", d: ["virgin-mojito"] },
     { n: "Ananas (Stücke zum Garnieren)", d: ["virgin-pina-colada"] },
     { n: "Eier (oder pasteurisiertes Eiweiß / Aquafaba)", d: ["sober-sour", "nube-suave", "whiskey-sour"] }
   ]},
   { cat: "Säfte & Filler", items: [
     { n: "Orangensaft", d: ["moon-of-the-beach", "virgin-sunrise"] },
-    { n: "Maracujanektar", d: ["virgin-sunrise"] },
-    { n: "Ananassaft", d: ["virgin-pina-colada"] },
-    { n: "Eistee Zitrone (still)", d: ["sober-sour"] },
+    { n: "Maracuja-Nektar", d: ["virgin-sunrise"] },
+    { n: "Ananas-Kokos-Saft", d: ["virgin-pina-colada"] },
+    { n: "Kokosmilch", d: ["virgin-pina-colada"] },
+    { n: "Schlagsahne (haltbar)", d: ["virgin-pina-colada"] },
+    { n: "Eistee Pfirsich", d: ["sober-sour"] },
     { n: "Soda / Sprudelwasser", d: ["virgin-mojito", "moon-of-the-beach", "mission-margarita"] },
     { n: "Ginger Ale", d: ["ipanema"] },
     { n: "Tonic Water", d: ["virgin-suave-muerte"] }
@@ -520,7 +524,6 @@ window.SHOPPING = [
     { n: "Rohrzuckersirup / Zuckersirup", d: ["virgin-mojito", "moon-of-the-beach", "sober-sour", "whiskey-sour", "mission-margarita"] },
     { n: "Rohrzucker / Zucker", d: ["ipanema", "virgin-suave-muerte", "suave-muerte", "nube-suave"] },
     { n: "Grenadine", d: ["moon-of-the-beach", "virgin-sunrise"] },
-    { n: "Cream of Coconut", d: ["virgin-pina-colada"] },
     { n: "Schokostreusel / Schokoraspel", d: ["virgin-suave-muerte", "suave-muerte", "nube-suave"] }
   ]},
   { cat: "Sonstiges", items: [
@@ -539,9 +542,10 @@ window.SHOPPING = [
   ]},
   { cat: "Für die Varianten", optional: true, items: [
     { n: "Trockener Rotwein (New York Sour)", d: ["whiskey-sour"] },
-    { n: "Mangonektar + Chili (Mango-Margarita)", d: ["mission-margarita"] },
+    { n: "Mango-Maracuja-Nektar + Chili (Mango-Margarita)", d: ["mission-margarita"] },
+    { n: "Eistee Wildkirsche (rote Sober-Sour-Variante)", d: ["sober-sour"] },
     { n: "Schweppes Mojito (Abkürzung)", d: ["virgin-mojito"] },
-    { n: "Kokossirup + Sahne (statt Cream of Coconut)", d: ["virgin-pina-colada"] }
+    { n: "Rohrzuckersirup extra (süßere Piña Colada)", d: ["virgin-pina-colada"] }
   ]}
 ];
 
