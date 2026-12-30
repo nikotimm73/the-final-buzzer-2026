@@ -120,7 +120,7 @@ body.detail-open .nav{transform:translate(-50%,140%);opacity:0}
 .meta dt{color:var(--dim)}
 .steps{list-style:none;counter-reset:s;margin-top:12px}
 .steps li{counter-increment:s;display:flex;gap:16px;padding:16px;border-radius:20px;background:var(--s2);margin-bottom:10px;font-size:17px;line-height:1.45;cursor:pointer;transition:.25s;align-items:flex-start}
-.steps li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold);border:1px solid rgba(217,180,106,.45);transition:.25s}
+.steps li::before{content:counter(s);font-variant-numeric:lining-nums;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold);border:1px solid rgba(217,180,106,.45);transition:.25s}
 .steps li.done{opacity:.45}
 .steps li.done::before{content:"✓";background:var(--gold);color:#111;border-color:var(--gold);font-family:var(--sans);font-size:16px}
 .hint{font-size:13px;color:var(--dim);margin-top:4px}
@@ -442,8 +442,7 @@ window.DRINKS = [
       { q: null, u: "", n: "Eiswürfel" }
     ],
     steps: [
-      "Alle Zutaten ohne Eis 15 Sekunden shaken (Dry Shake).",
-      "Eis dazu und noch einmal 15 Sekunden shaken.",
+      "Alle Zutaten mit ca. 4 Eiswürfeln 15 Sekunden kräftig shaken.",
       "Auf frisches Eis in den Tumbler abseihen.",
       "Mit Cocktailkirschen garnieren."
     ],
