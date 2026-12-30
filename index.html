@@ -49,6 +49,7 @@ h1 em{font-style:italic;color:var(--gold2)}
 .seg{display:flex;background:var(--s1);border:1px solid var(--line);border-radius:999px;padding:5px;gap:4px;margin:26px 0 8px}
 .seg button{flex:1;height:48px;border-radius:999px;font-size:15px;font-weight:600;color:var(--muted);transition:.25s}
 .seg button[aria-pressed=true]{background:var(--text);color:#111}
+.seg .n{font-size:12px;font-weight:700;opacity:.55;margin-left:3px}
 .sticky{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 75%,transparent);padding-top:calc(var(--safe-t) + 4px);margin:0 calc(var(--pad)*-1);padding-left:var(--pad);padding-right:var(--pad);padding-bottom:10px}
 .sticky .seg{margin:6px 0 0}
 
@@ -173,9 +174,9 @@ body.detail-open .nav{transform:translate(-50%,140%);opacity:0}
 
     <div class="sticky">
       <div class="seg" role="group" aria-label="Filter">
-        <button data-f="all" aria-pressed="true">Alle</button>
-        <button data-f="free" aria-pressed="false">Alkoholfrei</button>
-        <button data-f="alc" aria-pressed="false">Mit Alkohol</button>
+        <button data-f="all" aria-pressed="true">Alle <span class="n" data-count="all"></span></button>
+        <button data-f="free" aria-pressed="false">Alkoholfrei <span class="n" data-count="free"></span></button>
+        <button data-f="alc" aria-pressed="false">Mit Alkohol <span class="n" data-count="alc"></span></button>
       </div>
     </div>
 
@@ -615,6 +616,7 @@ window.GLASSES = "Mit Longdrinkgläsern, Tumblern, großen Weingläsern, Sektsch
       </div>
     </button>`;
   }
+  $$("[data-count]").forEach(el => el.textContent = { all: D.length, free: D.filter(d => !d.alc).length, alc: D.filter(d => d.alc).length }[el.dataset.count]);
   function renderList() {
     $$("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
     const groups = [
