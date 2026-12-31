@@ -171,9 +171,12 @@ body.detail-open .nav{transform:translate(-50%,140%);opacity:0}
 .shuffle.spin svg{transform:rotate(360deg)}
 .lab-empty{text-align:center;color:var(--dim);font-size:14px;margin-top:14px}
 .res{margin-top:26px;border-radius:var(--r);overflow:hidden;background:var(--s1)}
-.res .stage{position:relative;height:300px;display:grid;place-items:center;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--dc) 35%,transparent),transparent 65%),linear-gradient(180deg,#0d0d0f,var(--s1))}
-.res .stage svg{height:230px;width:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.5))}
-.res .stage .no{position:absolute;top:16px;left:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.res .stage{position:relative;background:#000}
+.res .stage img{display:block;width:100%;aspect-ratio:4/5;max-height:70vh;object-fit:cover;object-position:50% 45%;transition:filter .2s}
+.res .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 18%,transparent 62%,var(--s1) 99%);pointer-events:none}
+.res .stage .no{position:absolute;z-index:2;top:16px;left:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:700}
+.res.rolling .stage img{filter:blur(14px) brightness(.7)}
+.res .rhead{margin-top:-90px;position:relative;z-index:2}
 .res .rhead{text-align:center;padding:4px 22px 6px}
 .res .rhead h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,11vw,58px);line-height:1;margin:12px 0}
 .res .rhead p{color:var(--muted);font-size:16px;line-height:1.5}
@@ -1011,28 +1014,12 @@ window.GLASSES = "Mit Longdrinkgläsern, Tumblern, großen Weingläsern, Sektsch
     const id = bags[key].pop();
     return L.find(x => x.id === id);
   }
-  function glassSvg(g, c) {
-    const bub = [[0, 0], [8, -22], [-7, -40], [4, -58]].map(([x, y], i) => `<circle cx="${60 + x}" cy="${160 + y}" r="${2.2 - i * .3}" fill="#fff" opacity=".55"><animate attributeName="cy" values="${160 + y};${100 + y}" dur="${2.6 + i * .5}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="${2.6 + i * .5}s" repeatCount="indefinite"/></circle>`).join("");
-    if (g === "coupe") return `<svg viewBox="0 0 120 200" aria-hidden="true">
-      <path d="M22 58 Q60 132 98 58 Z" fill="${c}" opacity=".92"/>
-      <path d="M14 46 Q60 150 106 46" fill="none" stroke="#d9b46a" stroke-width="2.4"/>
-      <path d="M60 99 V178 M36 182 H84" stroke="#d9b46a" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M30 64 Q44 92 56 98" stroke="#fff" stroke-width="2" opacity=".35" fill="none" stroke-linecap="round"/></svg>`;
-    const tall = g === "long", x0 = tall ? 32 : 22, x1 = tall ? 88 : 98, top = tall ? 22 : 82, liq = tall ? 52 : 104;
-    return `<svg viewBox="0 0 120 200" aria-hidden="true">
-      <path d="M${x0 + 3} ${liq} H${x1 - 3} L${x1 - 6} 180 Q60 186 ${x0 + 6} 180 Z" fill="${c}" opacity=".92"/>
-      <rect x="${x0 + 12}" y="${liq + 14}" width="16" height="16" rx="3" fill="#fff" opacity=".18" transform="rotate(12 ${x0 + 20} ${liq + 22})"/>
-      <rect x="${x1 - 32}" y="${liq + 34}" width="16" height="16" rx="3" fill="#fff" opacity=".14" transform="rotate(-10 ${x1 - 24} ${liq + 42})"/>
-      ${bub}
-      <path d="M${x0} ${top} L${x0 + 6} 182 Q60 190 ${x1 - 6} 182 L${x1} ${top}" fill="none" stroke="#d9b46a" stroke-width="2.4" stroke-linejoin="round"/>
-      <path d="M${x0 + 9} ${liq + 8} V172" stroke="#fff" stroke-width="2" opacity=".3" stroke-linecap="round"/></svg>`;
-  }
   function renderLab(d) {
     const box = $("#labres");
     if (!d) { box.innerHTML = ""; return; }
     const ingHtml = () => d.ingredients.map(i => `<li><span>${esc(i.n)}${i.note ? `<span class="nt">${esc(i.note)}</span>` : ""}</span>${amount(i, labMult)}</li>`).join("");
     box.innerHTML = `<article class="res" style="--dc:${d.col}">
-      <div class="stage"><span class="no">${TL[d.t]} · Nr. ${L.indexOf(d) + 1}</span>${glassSvg(d.g, d.col)}</div>
+      <div class="stage"><span class="no">${TL[d.t]} · Nr. ${L.indexOf(d) + 1}</span><img src="img/lab/${d.id}.webp" alt="${esc(d.n)}" width="880" height="1100"></div>
       <div class="rhead">
         <div class="tags"><span class="badge ${d.alc ? "alc" : "free"}" style="position:static">${d.alc ? "Mit Alkohol" : "Alkoholfrei"}</span></div>
         <h2>${esc(d.n)}</h2>
